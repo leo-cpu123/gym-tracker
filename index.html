@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Gym Tracker</title>
+
+  <!-- Mobile Darstellung, inkl. Bereich um die iPhone-Notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+  <!-- iPhone: als eigenständige App ohne Safari-Leisten starten -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gym">
+
+  <!-- Alle Pfade relativ, damit die App auch unter /gym-tracker/ funktioniert -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hier zeichnet app.js die jeweilige Ansicht hinein -->
+  <main id="app"></main>
+
+  <!-- Gemeinsames Dialogfenster für Rückfragen und Eingaben -->
+  <dialog id="dialog"></dialog>
+
+  <!-- Kurze Hinweise ("Gespeichert" usw.) -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Unsichtbare Dateiauswahl für "Aus Sicherung wiederherstellen" -->
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
